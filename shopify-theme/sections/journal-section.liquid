@@ -1,0 +1,42 @@
+<section class="section journal">
+  <div class="container">
+    <p class="section-label">{{ section.settings.label }}</p>
+    <h2 class="heading">{{ section.settings.title }}</h2>
+    <div class="journal__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="journal-card" {{ block.shopify_attributes }}>
+          <img class="journal-card__img" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title }}" loading="lazy">
+          <div class="journal-card__content">
+            <div class="journal-card__cat">{{ block.settings.category }}</div>
+            <div class="journal-card__title">{{ block.settings.title }}</div>
+            <span class="journal-card__link">Read Article →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Journal Preview",
+  "max_blocks": 3,
+  "settings": [
+    {"type": "text", "id": "label", "label": "Section Label", "default": "The Journal"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Editorial Stories"}
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Image"},
+        {"type": "text", "id": "category", "label": "Category", "default": "Gifting"},
+        {"type": "text", "id": "title", "label": "Title", "default": "How to Build a Premium Gift Set"},
+        {"type": "url", "id": "url", "label": "URL"}
+      ]
+    }
+  ],
+  "presets": [{"name": "Journal Preview"}]
+}
+{% endschema %}

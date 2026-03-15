@@ -1,0 +1,27 @@
+<div style="background:var(--black);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:106px 24px 80px">
+  <div style="width:100%;max-width:440px">
+    <div class="font-serif" style="text-align:center;font-size:28px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px">MAIS<span style="color:var(--gold)">ON</span></div>
+    <div style="width:40px;height:1px;background:var(--gold);margin:16px auto 32px"></div>
+    <h1 class="font-serif" style="font-size:32px;font-weight:300;text-align:center;margin-bottom:40px">Create Account</h1>
+    {% form 'create_customer' %}
+      {% if form.errors %}
+        <div style="background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);padding:14px 16px;margin-bottom:24px;font-size:13px;color:#e74c3c">{{ form.errors | default_errors }}</div>
+      {% endif %}
+      {% assign fields = 'First Name,customer[first_name],given-name|Last Name,customer[last_name],family-name|Email,customer[email],email|Password,customer[password],new-password' | split: '|' %}
+      {% for field in fields %}
+        {% assign parts = field | split: ',' %}
+        <div style="margin-bottom:16px">
+          <label style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid-gray);display:block;margin-bottom:8px">{{ parts[0] }}</label>
+          <input type="{% if parts[0] == 'Password' %}password{% elsif parts[0] == 'Email' %}email{% else %}text{% endif %}"
+            name="{{ parts[1] }}" autocomplete="{{ parts[2] }}"
+            style="width:100%;background:var(--charcoal);border:1px solid var(--border);padding:13px 16px;color:var(--warm-white);font-family:var(--font-sans);font-size:14px;outline:none"
+            onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-dark btn-full" style="font-size:13px;margin-top:12px;margin-bottom:16px">Create Account</button>
+      <div style="text-align:center;font-size:12px">
+        <a href="/account/login" style="color:var(--light-gray)">Already have an account? Sign in</a>
+      </div>
+    {% endform %}
+  </div>
+</div>

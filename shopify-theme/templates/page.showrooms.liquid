@@ -1,0 +1,86 @@
+<div style="background:var(--black);padding-top:106px">
+
+  <div class="page-hero">
+    <div class="page-hero__watermark" aria-hidden="true">WORLD</div>
+    <div class="container" style="position:relative;z-index:1">
+      <p class="section-label">Experience In Person</p>
+      <h1 class="page-hero__title">Find a <em>Showroom</em></h1>
+      <p class="page-hero__sub">Experience the collection in person through selected boutiques, showrooms, and retail partners across global markets.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding:80px 0">
+    <div class="showroom-cards">
+      {% for block in section.blocks %}
+        <div class="showroom-card" {{ block.shopify_attributes }}>
+          <div class="showroom-card__img">
+            <img src="{{ block.settings.image | image_url: width: 700 }}" alt="{{ block.settings.city }}" loading="lazy">
+          </div>
+          <div class="showroom-card__body">
+            <div class="showroom-card__country">{{ block.settings.country }}</div>
+            <div class="showroom-card__city font-serif">{{ block.settings.city }}</div>
+            <div class="showroom-card__partner">{{ block.settings.partner }}</div>
+            <p class="showroom-card__desc">{{ block.settings.desc }}</p>
+            <p class="showroom-card__address">📍 {{ block.settings.address }}</p>
+            {% if block.settings.url != blank %}
+              <a href="{{ block.settings.url }}" class="btn btn-gold" target="_blank" rel="noopener"><span>Visit Partner →</span></a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div style="background:var(--charcoal);border-top:1px solid var(--border);padding:64px 0">
+    <div class="container">
+      <div style="max-width:700px;margin:0 auto;text-align:center">
+        <p class="section-label section-label--center">Partnerships</p>
+        <h2 class="heading font-serif" style="font-size:clamp(28px,3vw,40px);margin-bottom:16px">
+          Interested in Carrying <em style="color:var(--gold)">Maison</em>?
+        </h2>
+        <p style="font-size:14px;color:var(--mid-gray);margin-bottom:32px;line-height:1.7">
+          We work with a select number of premium retail partners worldwide. If you represent a boutique or design space and believe in what we stand for, we'd love to hear from you.
+        </p>
+        <a href="mailto:{{ section.settings.partner_email }}" class="btn btn-gold"><span>Contact Partnerships Team</span></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Showrooms Page",
+  "settings": [
+    {"type": "text", "id": "partner_email", "label": "Partnership Email", "default": "partnerships@maison.com"}
+  ],
+  "blocks": [
+    {
+      "type": "showroom",
+      "name": "Showroom",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Image"},
+        {"type": "text", "id": "country", "label": "Country", "default": "France"},
+        {"type": "text", "id": "city", "label": "City", "default": "Paris"},
+        {"type": "text", "id": "partner", "label": "Partner Name", "default": "Maison Blanc Boutique"},
+        {"type": "textarea", "id": "desc", "label": "Description", "default": "Our flagship European partner on Rue du Faubourg Saint-Honoré. Full collection including exclusive colourways."},
+        {"type": "text", "id": "address", "label": "Address", "default": "24 Rue du Faubourg Saint-Honoré, 75008"},
+        {"type": "url", "id": "url", "label": "Partner URL"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Showrooms Page",
+      "blocks": [
+        {"type": "showroom", "settings": {"country": "France", "city": "Paris", "partner": "Maison Blanc Boutique", "desc": "Our flagship European partner. Full collection including exclusive colourways.", "address": "24 Rue du Faubourg Saint-Honoré, 75008"}},
+        {"type": "showroom", "settings": {"country": "Japan", "city": "Tokyo", "partner": "Shinjuku Design Studio", "desc": "Curated lifestyle showroom focused on the Signature and Midnight collections.", "address": "3-14-1 Shinjuku, Shinjuku-ku, Tokyo"}},
+        {"type": "showroom", "settings": {"country": "USA", "city": "New York", "partner": "The Collective NYC", "desc": "Multi-brand premium retail in SoHo. Walk-in welcome. Best Sellers always in stock.", "address": "152 Mercer Street, New York, NY 10012"}},
+        {"type": "showroom", "settings": {"country": "United Kingdom", "city": "London", "partner": "Kensington Concept Store", "desc": "Lifestyle-led boutique in the heart of Notting Hill.", "address": "88 Portobello Road, London W11 2QD"}},
+        {"type": "showroom", "settings": {"country": "Italy", "city": "Milan", "partner": "Studio Forma", "desc": "Design-forward showroom in the Brera design district.", "address": "Via Brera 14, 20121 Milan"}},
+        {"type": "showroom", "settings": {"country": "South Korea", "city": "Seoul", "partner": "Gangnam Atelier", "desc": "Curated space in Gangnam focusing on accessories and the Limited Edition range.", "address": "123 Apgujeong-ro, Gangnam-gu, Seoul"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

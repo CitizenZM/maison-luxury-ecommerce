@@ -1,0 +1,26 @@
+<div class="announcement-bar">
+  <div class="announcement-bar__inner">
+    <div class="announcement-bar__item"><strong>{{ section.settings.promo_1_bold }}</strong>{{ section.settings.promo_1_text }}</div>
+    <div class="announcement-bar__item"><strong>{{ section.settings.promo_2_bold }}</strong>{{ section.settings.promo_2_text }}</div>
+    <div class="announcement-bar__item"><strong>{{ section.settings.promo_3_bold }}</strong>{{ section.settings.promo_3_text }}</div>
+  </div>
+  <div class="announcement-bar__mobile">
+    <span class="promo-rotate-item" style="transition:opacity 0.5s;opacity:1;position:absolute"><strong>{{ section.settings.promo_1_bold }}</strong>{{ section.settings.promo_1_text }}</span>
+    <span class="promo-rotate-item" style="transition:opacity 0.5s;opacity:0;position:absolute"><strong>{{ section.settings.promo_2_bold }}</strong>{{ section.settings.promo_2_text }}</span>
+    <span class="promo-rotate-item" style="transition:opacity 0.5s;opacity:0;position:absolute"><strong>{{ section.settings.promo_3_bold }}</strong>{{ section.settings.promo_3_text }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {"type": "text", "id": "promo_1_bold", "label": "Promo 1 Bold", "default": "15% OFF"},
+    {"type": "text", "id": "promo_1_text", "label": "Promo 1 Text", "default": " Any 2 Items"},
+    {"type": "text", "id": "promo_2_bold", "label": "Promo 2 Bold", "default": "Free Gift"},
+    {"type": "text", "id": "promo_2_text", "label": "Promo 2 Text", "default": " on Orders Over $199"},
+    {"type": "text", "id": "promo_3_bold", "label": "Promo 3 Bold", "default": "Free Shipping"},
+    {"type": "text", "id": "promo_3_text", "label": "Promo 3 Text", "default": " on Orders Over $99"}
+  ]
+}
+{% endschema %}

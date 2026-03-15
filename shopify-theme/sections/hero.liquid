@@ -1,0 +1,53 @@
+<section class="hero">
+  <div class="hero__left">
+    <div class="hero__bg" style="background-image: url('{{ section.settings.hero_image | image_url: width: 1200 }}');"></div>
+    <div class="hero__content">
+      <p class="section-label hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="hero__title">{{ section.settings.title | newline_to_br }}</h1>
+      <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+      <div class="hero__actions">
+        <a href="{{ section.settings.cta_1_url }}" class="btn btn-gold"><span>{{ section.settings.cta_1_text }}</span></a>
+        <a href="{{ section.settings.cta_2_url }}" class="btn btn-outline">{{ section.settings.cta_2_text }}</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__right">
+    <div class="hero__img">
+      <img src="{{ section.settings.hero_image_2 | image_url: width: 900 }}" alt="{{ section.settings.img2_label }}" loading="eager">
+      <div class="hero__img-tag">
+        <p>{{ section.settings.img2_tag }}</p>
+        <strong>{{ section.settings.img2_label }}</strong>
+      </div>
+    </div>
+    <div class="hero__img">
+      <img src="{{ section.settings.hero_image_3 | image_url: width: 900 }}" alt="{{ section.settings.img3_label }}" loading="eager">
+      <div class="hero__img-tag">
+        <p>{{ section.settings.img3_tag }}</p>
+        <strong>{{ section.settings.img3_label }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow Text", "default": "New Season — Signature Collection"},
+    {"type": "textarea", "id": "title", "label": "Hero Title", "default": "Crafted for Modern Rituals"},
+    {"type": "textarea", "id": "subtitle", "label": "Hero Subtitle", "default": "Design-led essentials made with premium materials, refined details, and timeless style."},
+    {"type": "text", "id": "cta_1_text", "label": "CTA 1 Text", "default": "Shop Best Sellers"},
+    {"type": "url", "id": "cta_1_url", "label": "CTA 1 URL"},
+    {"type": "text", "id": "cta_2_text", "label": "CTA 2 Text", "default": "Explore Collections"},
+    {"type": "url", "id": "cta_2_url", "label": "CTA 2 URL"},
+    {"type": "image_picker", "id": "hero_image", "label": "Hero Background Image"},
+    {"type": "image_picker", "id": "hero_image_2", "label": "Right Image Top"},
+    {"type": "text", "id": "img2_tag", "label": "Image 2 Tag", "default": "Now Available"},
+    {"type": "text", "id": "img2_label", "label": "Image 2 Label", "default": "Midnight Collection"},
+    {"type": "image_picker", "id": "hero_image_3", "label": "Right Image Bottom"},
+    {"type": "text", "id": "img3_tag", "label": "Image 3 Tag", "default": "Best Seller"},
+    {"type": "text", "id": "img3_label", "label": "Image 3 Label", "default": "Atelier Series"}
+  ],
+  "presets": [{"name": "Hero"}]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {
+      "eyebrow": "New Season — Signature Collection",
+      "title": "Crafted for Modern Rituals",
+      "subtitle": "Design-led essentials made with premium materials, refined details, and timeless style.",
+      "cta_1_text": "Shop Best Sellers", "cta_1_url": "/collections/best-sellers",
+      "cta_2_text": "Explore Collections", "cta_2_url": "/collections/all"
+    }},
+    "trust": { "type": "trust-strip", "settings": {} },
+    "brand_story": { "type": "brand-story", "settings": {
+      "label": "Our Philosophy",
+      "title": "A New Standard of Craftsmanship",
+      "body_1": "Our collections are shaped by premium materials, careful construction, and a refined point of view.",
+      "body_2": "Every piece is designed to feel elevated, intentional, and enduring — created for those who understand that quality is a form of self-expression.",
+      "cta_text": "Discover Our Story", "cta_url": "/pages/about",
+      "image_quote": "Every collection is an exercise in restraint and intention.",
+      "watermark": "MAISON"
+    }},
+    "collections": {
+      "type": "featured-collections",
+      "settings": { "label": "Explore", "title": "Shop by Collection", "view_all_url": "/collections/all" },
+      "blocks": {
+        "col1": {"type": "collection", "settings": {"label": "Gift Sets", "count": "24"}},
+        "col2": {"type": "collection", "settings": {"label": "Accessories", "count": "38"}},
+        "col3": {"type": "collection", "settings": {"label": "Apparel", "count": "52"}},
+        "col4": {"type": "collection", "settings": {"label": "Signature Pieces", "count": "16"}},
+        "col5": {"type": "collection", "settings": {"label": "Travel Essentials", "count": "19"}},
+        "col6": {"type": "collection", "settings": {"label": "Limited Edition", "count": "8"}}
+      },
+      "block_order": ["col1","col2","col3","col4","col5","col6"]
+    },
+    "featured_products": { "type": "featured-products", "settings": {
+      "label": "Customer Favorites", "title": "Signature Pieces",
+      "product_limit": 4, "view_all_url": "/collections/all"
+    }},
+    "showrooms": {
+      "type": "showrooms-section",
+      "settings": {
+        "label": "In Person", "title": "Global Showrooms",
+        "body": "Discover our collections through selected boutiques and retail partners worldwide.",
+        "cta_text": "Find All Locations", "cta_url": "/pages/showrooms",
+        "count_num": "24+", "count_label": "Global Showroom Partners"
+      },
+      "blocks": {
+        "s1": {"type": "showroom", "settings": {"city": "Paris, France", "partner": "Maison Blanc Boutique", "desc": "Flagship partner on Rue du Faubourg Saint-Honoré"}},
+        "s2": {"type": "showroom", "settings": {"city": "Tokyo, Japan", "partner": "Shinjuku Design Studio", "desc": "Curated lifestyle showroom in Shinjuku district"}},
+        "s3": {"type": "showroom", "settings": {"city": "New York, USA", "partner": "The Collective NYC", "desc": "Multi-brand premium retail, SoHo"}},
+        "s4": {"type": "showroom", "settings": {"city": "London, UK", "partner": "Kensington Concept Store", "desc": "Lifestyle-led boutique, Notting Hill"}},
+        "s5": {"type": "showroom", "settings": {"city": "Milan, Italy", "partner": "Studio Forma", "desc": "Design-forward showroom, Brera district"}}
+      },
+      "block_order": ["s1","s2","s3","s4","s5"]
+    },
+    "reviews": {
+      "type": "reviews-section",
+      "settings": { "label": "Social Proof", "title": "Loved by Our Customers", "sub": "Real feedback from customers who value quality, detail, and design.", "score": "4.9", "review_count": "Based on 1,847 verified reviews" },
+      "blocks": {
+        "r1": {"type": "review", "settings": {"name": "Sophia M.", "date": "3 weeks ago", "product": "The Classic Tote", "text": "The quality of the materials is unlike anything I've owned at this price point. Every detail is considered — the packaging alone makes it feel like a genuine luxury experience."}},
+        "r2": {"type": "review", "settings": {"name": "James T.", "date": "1 month ago", "product": "Gift Box — Ritual Set", "text": "I bought the Ritual Gift Set for my partner and we were both completely impressed. It arrived beautifully packaged — it's become my go-to for meaningful gifts."}},
+        "r3": {"type": "review", "settings": {"name": "Aurelie D.", "date": "2 weeks ago", "product": "Signature Candle Set", "text": "I visited the Paris showroom before buying online — that experience sealed it. The in-person quality matches the photography, which is rare. Already on my third order."}}
+      },
+      "block_order": ["r1","r2","r3"]
+    },
+    "journal": {
+      "type": "journal-section",
+      "settings": { "label": "The Journal", "title": "Editorial Stories" },
+      "blocks": {
+        "j1": {"type": "article", "settings": {"category": "Gifting", "title": "How to Build a Premium Gift Set That Actually Impresses"}},
+        "j2": {"type": "article", "settings": {"category": "Materials", "title": "Material Guide: What Separates Good from Genuinely Luxury"}},
+        "j3": {"type": "article", "settings": {"category": "Brand Stories", "title": "Behind the Design of Our Signature Collection"}}
+      },
+      "block_order": ["j1","j2","j3"]
+    },
+    "newsletter": { "type": "newsletter-section", "settings": {
+      "label": "Exclusive Access", "title": "Join the Inner Circle",
+      "body": "Be first to access launches, exclusive offers, and editorial stories curated for those who appreciate design.",
+      "btn_text": "Subscribe"
+    }}
+  },
+  "order": ["hero","trust","brand_story","collections","featured_products","showrooms","reviews","journal","newsletter"]
+}

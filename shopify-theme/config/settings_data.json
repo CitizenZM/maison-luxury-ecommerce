@@ -1,0 +1,32 @@
+{
+  "current": {
+    "favicon": "",
+    "logo_text": "MAIS|ON",
+    "color_black": "#0A0A0A",
+    "color_charcoal": "#171717",
+    "color_gold": "#C8A26A",
+    "color_warm_white": "#F8F6F2",
+    "color_mid_gray": "#888580",
+    "heading_font": "cormorant_garamond",
+    "body_font": "dm_sans",
+    "cart_type": "drawer",
+    "free_shipping_threshold": 99,
+    "free_gift_threshold": 199,
+    "bundle_discount_qty": 2,
+    "bundle_discount_pct": 15,
+    "social_instagram": "",
+    "social_tiktok": "",
+    "social_twitter": "",
+    "social_youtube": "",
+    "social_pinterest": "",
+    "show_vendor": true,
+    "show_quantity": true,
+    "show_recommendations": true,
+    "recommendations_count": 4,
+    "products_per_page": 12,
+    "show_vendor_filter": false,
+    "show_price_filter": true,
+    "enable_animations": true,
+    "enable_image_zoom": true
+  }
+}

@@ -1,0 +1,38 @@
+<div style="background:var(--black);padding-top:106px;min-height:100vh">
+  <div class="page-hero">
+    <div class="container" style="position:relative;z-index:1">
+      <p class="section-label">Search</p>
+      <h1 class="page-hero__title">
+        {% if search.performed %}Results for <em style="color:var(--gold)">&ldquo;{{ search.terms }}&rdquo;</em>
+        {% else %}Search <em style="color:var(--gold)">the Collection</em>{% endif %}
+      </h1>
+    </div>
+  </div>
+
+  <div class="container" style="padding:64px 0">
+    <form action="/search" method="get" style="max-width:600px;margin:0 auto 64px;display:flex;border-bottom:1px solid var(--gold)">
+      <input type="hidden" name="type" value="product">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products..."
+        style="flex:1;background:transparent;border:none;padding:16px 0;font-family:var(--font-serif);font-size:22px;color:var(--warm-white);outline:none">
+      <button type="submit" style="background:none;border:none;color:var(--gold);font-size:22px;cursor:pointer;padding:0 8px">→</button>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count == 0 %}
+        <div style="text-align:center;padding:40px 0">
+          <p style="font-family:var(--font-serif);font-size:20px;color:var(--mid-gray);margin-bottom:24px">No results found for &ldquo;{{ search.terms }}&rdquo;</p>
+          <a href="/collections/all" class="btn btn-gold"><span>Browse All Products</span></a>
+        </div>
+      {% else %}
+        <p style="font-size:13px;color:var(--mid-gray);margin-bottom:40px;letter-spacing:0.05em">{{ search.results_count }} results</p>
+        <div class="product-grid">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              {% render 'product-card', product: item %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

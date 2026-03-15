@@ -1,0 +1,27 @@
+{% assign show_badge = false %}
+{% if product.compare_at_price > product.price %}{% assign show_badge = true %}{% assign badge_text = 'Sale' %}{% assign badge_class = 'product-card__badge--sale' %}{% endif %}
+{% for tag in product.tags %}{% if tag == 'new' or tag == 'New'%}{% assign show_badge = true %}{% assign badge_text = 'New' %}{% assign badge_class = '' %}{% endif %}{% if tag == 'best-seller' or tag == 'Best Seller' %}{% assign show_badge = true %}{% assign badge_text = 'Best Seller' %}{% assign badge_class = '' %}{% endif %}{% if tag == 'gift-ready' or tag == 'Gift Ready' %}{% assign show_badge = true %}{% assign badge_text = 'Gift Ready' %}{% assign badge_class = '' %}{% endif %}{% endfor %}
+
+<a href="{{ product.url }}" class="product-card product-card-wrap" data-type="{{ product.type | handle }}">
+  <div class="product-card__img-wrap">
+    <img class="product-card__img"
+      src="{{ product.featured_image | image_url: width: 600 }}"
+      alt="{{ product.featured_image.alt | escape }}"
+      loading="lazy" width="600" height="800">
+    {% if show_badge %}<span class="product-card__badge {{ badge_class }}">{{ badge_text }}</span>{% endif %}
+    <button class="product-card__quick-add"
+      data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+      data-add-to-cart>Quick Add to Cart</button>
+  </div>
+  <div class="product-card__name">{{ product.title }}</div>
+  {% if product.vendor != blank %}<div class="product-card__vendor">{{ product.vendor }}</div>{% endif %}
+  {% if product.description != blank %}<div class="product-card__desc">{{ product.description | strip_html | truncate: 60 }}</div>{% endif %}
+  <div class="product-card__price">
+    <span class="price {% if product.compare_at_price > product.price %}price--sale{% endif %}">
+      {{ product.price | money }}
+    </span>
+    {% if product.compare_at_price > product.price %}
+      <span class="price price--compare">{{ product.compare_at_price | money }}</span>
+    {% endif %}
+  </div>
+</a>

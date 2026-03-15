@@ -1,0 +1,33 @@
+<div style="background:var(--black);padding-top:106px;min-height:100vh">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--charcoal),#1a1209)">
+    <div class="page-hero__watermark" aria-hidden="true">SALE</div>
+    <div class="container" style="position:relative;z-index:1">
+      <p class="section-label">End of Season</p>
+      <h1 class="page-hero__title">The <em>Sale</em> Edit</h1>
+      <p class="page-hero__sub">Archive pieces and end-of-season items at reduced prices. All final sale.</p>
+    </div>
+  </div>
+
+  <div class="shop-filters">
+    <div class="shop-filters__inner">
+      <div class="filter-tabs">
+        <button class="filter-tab is-active" data-filter="all">All Sale</button>
+        {% assign types = collection.products | map: 'type' | uniq %}
+        {% for type in types %}{% if type != blank %}<button class="filter-tab" data-filter="{{ type | handle }}">{{ type }}</button>{% endif %}{% endfor %}
+      </div>
+      <select class="sort-select" onchange="window.location.href='?sort_by='+this.value">
+        <option value="price-ascending">Price: Low to High</option>
+        <option value="price-descending">Price: High to Low</option>
+        <option value="best-selling">Best Selling</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="container" style="padding:64px 0 80px">
+    <div class="product-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{
+  "general": {
+    "404": { "title": "页面未找到", "subtext": "您请求的页面不存在。", "homepage": "继续购物" }
+  },
+  "products": {
+    "product": { "add_to_cart": "加入购物车", "sold_out": "售罄", "unavailable": "暂不可用", "on_sale": "特惠" }
+  },
+  "cart": {
+    "general": { "title": "购物车", "empty": "购物车为空。", "checkout": "结账", "subtotal": "小计" }
+  },
+  "customer": {
+    "login": { "title": "登录", "email": "电子邮件", "password": "密码", "submit": "登录" },
+    "register": { "title": "创建账户", "submit": "注册" }
+  }
+}

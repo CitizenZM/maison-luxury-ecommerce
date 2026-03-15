@@ -1,0 +1,39 @@
+<div style="background:var(--black);padding-top:106px;min-height:100vh">
+
+  {% if page.title == 'FAQ' or page.title == 'Contact' or page.title == 'Shipping' or page.title == 'Returns' %}
+    <div class="page-hero">
+      <div class="container" style="position:relative;z-index:1">
+        <p class="section-label">Support</p>
+        <h1 class="page-hero__title">{{ page.title }}</h1>
+      </div>
+    </div>
+    <div class="container" style="padding:64px 0;max-width:800px">
+      <div class="article-content" style="font-size:15px;line-height:1.9;color:var(--light-gray)">
+        {{ page.content }}
+      </div>
+    </div>
+
+  {% else %}
+    <div class="page-hero">
+      <div class="container" style="position:relative;z-index:1">
+        <h1 class="page-hero__title">{{ page.title }}</h1>
+      </div>
+    </div>
+    <div class="container" style="padding:64px 0;max-width:900px">
+      <div class="article-content" style="font-size:15px;line-height:1.9;color:var(--light-gray)">
+        {{ page.content }}
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+
+<style>
+  .article-content h2 { font-family:var(--font-serif);font-size:28px;font-weight:300;color:var(--warm-white);margin:40px 0 16px }
+  .article-content h3 { font-family:var(--font-serif);font-size:22px;font-weight:300;color:var(--warm-white);margin:32px 0 12px }
+  .article-content p { margin-bottom:20px }
+  .article-content a { color:var(--gold);text-decoration:underline }
+  .article-content ul,.article-content ol { padding-left:24px;margin-bottom:20px }
+  .article-content li { margin-bottom:8px }
+  .article-content strong { color:var(--warm-white);font-weight:500 }
+</style>

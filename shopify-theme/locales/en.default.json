@@ -1,0 +1,36 @@
+{
+  "general": {
+    "password_page": { "login_form_heading": "Enter using password", "login_form_password_label": "Password", "login_form_submit": "Enter", "signup_form_email_label": "Email", "signup_form_submit": "Notify me", "password_link": "Enter using password" },
+    "meta": { "tags": "Tagged \"{{ tags }}\"", "page": "Page {{ page }}" },
+    "breadcrumbs": { "home": "Home", "title": "Breadcrumbs" },
+    "pagination": { "next": "Next", "previous": "Previous" },
+    "404": { "title": "Page not found", "subtext": "The page you requested does not exist.", "homepage": "Continue shopping" }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "quantity": { "label": "Quantity", "input_label": "Quantity for {{ product }}" },
+      "product_variants": "{{ product }} — {{ variant }}"
+    }
+  },
+  "cart": {
+    "general": { "title": "Your Cart", "empty": "Your cart is currently empty.", "update": "Update", "checkout": "Check Out", "subtotal": "Subtotal", "remove": "Remove" },
+    "label": { "product": "Product", "price": "Price", "quantity": "Quantity", "total": "Total", "note": "Add a note to your order" },
+    "terms": { "confirm": "I agree with the terms and conditions" }
+  },
+  "customer": {
+    "login": { "title": "Login", "email": "Email", "password": "Password", "submit": "Sign In", "guest_title": "Continue as Guest", "forgot_password": "Forgot your password?", "sign_up": "Create account" },
+    "register": { "title": "Create Account", "first_name": "First Name", "last_name": "Last Name", "email": "Email", "password": "Password", "submit": "Create" },
+    "account": { "title": "My Account", "orders": "Order History", "details": "Account Details" },
+    "orders": { "title": "Order History", "order_number": "Order", "date": "Date", "payment_status": "Payment Status", "fulfillment_status": "Fulfillment Status", "total": "Total", "none": "You haven't placed any orders yet." },
+    "order": { "title": "Order {{ name }}", "date": "Placed on {{ date }}", "cancelled": "Order Cancelled on {{ date }}", "billing_address": "Billing Address", "shipping_address": "Shipping Address" },
+    "addresses": { "title": "Your Addresses", "default": "Default", "add_new": "Add a new address", "edit_address": "Edit address", "first_name": "First Name", "last_name": "Last Name", "company": "Company", "address1": "Address 1", "address2": "Address 2", "city": "City", "country": "Country", "province": "Province", "zip": "Postal / Zip Code", "phone": "Phone", "set_default": "Set as default address", "add": "Add Address", "update": "Update Address", "cancel": "Cancel", "delete": "Delete", "delete_confirm": "Are you sure you wish to delete this address?" }
+  },
+  "sections": {
+    "newsletter": { "success": "Thanks for subscribing!" },
+    "featured_collection": { "view_all": "View All" }
+  }
+}

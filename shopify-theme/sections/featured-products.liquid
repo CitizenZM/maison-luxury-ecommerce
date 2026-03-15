@@ -1,0 +1,31 @@
+<section class="section" style="background:var(--black)">
+  <div class="container">
+    <div class="grid-header">
+      <div>
+        <p class="section-label">{{ section.settings.label }}</p>
+        <h2 class="heading">{{ section.settings.title }}</h2>
+      </div>
+      <a href="{{ section.settings.view_all_url }}" class="btn btn-outline">View All Products</a>
+    </div>
+    <div class="product-grid">
+      {% assign featured = section.settings.collection.products | default: collections['best-sellers'].products %}
+      {% for product in featured limit: section.settings.product_limit %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Section Label", "default": "Customer Favorites"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Signature Pieces"},
+    {"type": "collection", "id": "collection", "label": "Collection"},
+    {"type": "range", "id": "product_limit", "min": 2, "max": 8, "step": 1, "label": "Products to show", "default": 4},
+    {"type": "url", "id": "view_all_url", "label": "View All URL", "default": "/collections/all"}
+  ],
+  "presets": [{"name": "Featured Products"}]
+}
+{% endschema %}

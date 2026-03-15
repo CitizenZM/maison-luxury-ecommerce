@@ -1,0 +1,115 @@
+<div class="product-page container">
+  <div class="product-gallery">
+    <div class="product-gallery__main">
+      <img id="MainProductImage"
+        src="{{ product.featured_image | image_url: width: 1000 }}"
+        alt="{{ product.featured_image.alt | escape }}"
+        loading="eager">
+    </div>
+    {% if product.images.size > 1 %}
+      <div class="product-gallery__thumbs">
+        {% for image in product.images limit: 4 %}
+          <div class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}">
+            <img src="{{ image | image_url: width: 300 }}" alt="{{ image.alt | escape }}" loading="lazy">
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-info">
+    {% if product.vendor != blank %}<div class="product-info__vendor">{{ product.vendor }}</div>{% endif %}
+    <h1 class="product-info__title font-serif">{{ product.title }}</h1>
+
+    <div class="product-info__price-row">
+      <span class="product-info__price">{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="product-info__compare">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product.description != blank %}
+      <div class="product-info__desc">{{ product.description }}</div>
+    {% endif %}
+
+    <ul class="product-info__benefits">
+      <li>Premium construction and refined finish</li>
+      <li>Body-safe, medical-grade materials</li>
+      <li>Comfortable, intuitive design</li>
+      <li>Gift-ready packaging included</li>
+    </ul>
+
+    {%- unless product.has_only_default_variant -%}
+      {% for option in product.options_with_values %}
+        <label class="variant-label">{{ option.name }}</label>
+        <div class="variant-options">
+          {% for value in option.values %}
+            <button class="variant-btn {% if forloop.first %}is-active{% endif %}" data-option="{{ option.position }}" data-value="{{ value }}">{{ value }}</button>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {%- endunless -%}
+
+    <div class="product-info__actions">
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn btn-dark btn-full" {% unless product.available %}disabled{% endunless %}>
+          {% if product.available %}Add to Cart — {{ product.price | money }}{% else %}Sold Out{% endif %}
+        </button>
+      {% endform %}
+      <a href="https://shop.app/pay" class="btn btn-outline btn-full">Buy it Now</a>
+    </div>
+
+    <div class="product-info__microcopy">
+      <span class="microcopy-item">🚚 Ships in 1–2 business days</span>
+      <span class="microcopy-item">🎁 Gift-ready packaging available</span>
+      <span class="microcopy-item">🔒 Secure checkout</span>
+      <span class="microcopy-item">↩ Easy 30-day returns</span>
+    </div>
+
+    <div class="product-info__accordion">
+      <div class="accordion-item">
+        <button class="accordion-trigger">Details & Materials <span class="icon">+</span></button>
+        <div class="accordion-content">
+          <p>Designed with premium materials and considered details. Each piece is inspected individually before shipping to ensure it meets our quality standards.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">Shipping & Returns <span class="icon">+</span></button>
+        <div class="accordion-content">
+          <p>Standard shipping: 3–7 business days. Express: 1–2 business days. Free shipping on orders over $99. Returns accepted within 30 days of delivery in original packaging.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">Gift Options <span class="icon">+</span></button>
+        <div class="accordion-content">
+          <p>All orders ship in premium matte black packaging. Add a gift note at checkout. Gift wrapping upgrade available for $8.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-add-to-cart">
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="{{ product.featured_image | image_url: width: 80 }}" alt="" style="width:44px;height:44px;object-fit:cover">
+    <span style="font-family:var(--font-serif);font-size:16px">{{ product.title }}</span>
+  </div>
+  <button class="btn btn-dark" data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-add-to-cart>
+    Add to Cart — {{ product.price | money }}
+  </button>
+</div>
+
+{% if recommendations.products.size > 0 %}
+  <section class="section" style="background:var(--charcoal)">
+    <div class="container">
+      <p class="section-label">Complete the Set</p>
+      <h2 class="heading" style="margin-bottom:48px">You May Also Like</h2>
+      <div class="product-grid">
+        {% for rec in recommendations.products limit: 4 %}
+          {% render 'product-card', product: rec %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}

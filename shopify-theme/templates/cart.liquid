@@ -1,0 +1,97 @@
+<div class="cart-page">
+  <div class="container">
+    <h1 class="cart-page__title font-serif">
+      {% if cart.item_count == 0 %}Your Cart{% else %}Your Cart ({{ cart.item_count }}){% endif %}
+    </h1>
+
+    {% if cart.item_count == 0 %}
+      <div style="text-align:center;padding:80px 0">
+        <p style="font-family:var(--font-serif);font-size:24px;font-weight:300;color:var(--mid-gray);margin-bottom:32px">Your cart is empty.</p>
+        <a href="/collections/all" class="btn btn-gold"><span>Continue Shopping</span></a>
+      </div>
+    {% else %}
+      <div class="cart-page__inner">
+        <div>
+          <div class="cart-table__head">
+            <span>Product</span>
+            <span>Quantity</span>
+            <span>Total</span>
+          </div>
+
+          {% form 'cart', cart %}
+            {% for item in cart.items %}
+              <div class="cart-item" style="border-bottom:1px solid var(--border);padding:28px 0">
+                <img class="cart-item__img" src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}">
+                <div>
+                  <a href="{{ item.url }}" class="cart-item__name font-serif">{{ item.product.title }}</a>
+                  {% unless item.variant.title == 'Default Title' %}
+                    <div class="cart-item__variant">{{ item.variant.title }}</div>
+                  {% endunless %}
+                  <div style="font-size:14px;color:var(--warm-white);margin-top:8px">{{ item.price | money }}</div>
+                  <a href="/cart/change?line={{ forloop.index }}&quantity=0" style="font-size:11px;color:var(--mid-gray);text-decoration:underline;margin-top:8px;display:inline-block">Remove</a>
+                </div>
+                <div class="cart-item__qty">
+                  <button type="button" class="qty-btn" onclick="this.closest('div').querySelector('input').stepDown();this.closest('form').submit()">−</button>
+                  <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" style="width:40px;text-align:center;background:transparent;border:none;color:var(--warm-white);font-size:14px;font-family:var(--font-sans)">
+                  <button type="button" class="qty-btn" onclick="this.closest('div').querySelector('input').stepUp();this.closest('form').submit()">+</button>
+                </div>
+                <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+              </div>
+            {% endfor %}
+
+            <div style="margin-top:24px;display:flex;gap:12px">
+              <input type="text" name="note" placeholder="Order note (optional)" value="{{ cart.note }}" style="flex:1;background:var(--charcoal);border:1px solid var(--border);padding:12px 16px;color:var(--warm-white);font-family:var(--font-sans);font-size:13px;outline:none">
+              <button type="submit" name="update" class="btn btn-outline">Update Cart</button>
+            </div>
+          {% endform %}
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-summary__title font-serif">Order Summary</div>
+
+          {% if cart.total_price < 9900 %}
+            <div style="background:rgba(200,162,106,0.1);border:1px solid var(--border);padding:14px 16px;margin-bottom:16px;font-size:13px;color:var(--light-gray)">
+              Add <strong style="color:var(--gold)">{{ 9900 | minus: cart.total_price | money }}</strong> more for free shipping
+            </div>
+          {% else %}
+            <div style="background:rgba(200,162,106,0.1);border:1px solid var(--border);padding:14px 16px;margin-bottom:16px;font-size:13px;color:var(--gold)">
+              ✓ You qualify for free shipping!
+            </div>
+          {% endif %}
+
+          {% if cart.total_price >= 19900 %}
+            <div style="background:rgba(200,162,106,0.1);border:1px solid var(--border);padding:14px 16px;margin-bottom:16px;font-size:13px;color:var(--gold)">
+              🎁 You qualify for a free gift!
+            </div>
+          {% endif %}
+
+          <div class="cart-summary__row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div class="cart-summary__row">
+            <span>Shipping</span>
+            <span>{% if cart.total_price >= 9900 %}Free{% else %}Calculated at checkout{% endif %}</span>
+          </div>
+          <div class="cart-summary__row" style="border:none;padding-top:16px">
+            <span style="font-size:15px;color:var(--warm-white)">Estimated Total</span>
+            <span class="cart-summary__total font-serif">{{ cart.total_price | money }}</span>
+          </div>
+
+          <div class="cart-summary__actions">
+            <a href="/checkout" class="btn btn-dark btn-full">Checkout Securely</a>
+            <a href="/collections/all" class="btn btn-outline btn-full">Continue Shopping</a>
+          </div>
+
+          <div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            {% for type in shop.enabled_payment_types %}
+              <span class="payment-icon">{{ type | replace: '_', ' ' }}</span>
+            {% endfor %}
+          </div>
+
+          <p style="font-size:11px;color:var(--mid-gray);text-align:center;margin-top:16px">🔒 Secure &amp; encrypted checkout</p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div style="background:var(--black);padding-top:106px;min-height:100vh">
+  <div class="container" style="padding-top:80px;padding-bottom:80px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto" class="gc-grid">
+
+      <div class="gift-card-preview">
+        <div class="gift-card-preview__watermark" aria-hidden="true">M</div>
+        <div class="gift-card-preview__logo">MAIS<span style="color:var(--gold)">ON</span></div>
+        <div>
+          <div class="gift-card-preview__label">Gift Card</div>
+          <div class="gift-card-preview__amount font-serif" id="GCAmountPreview">$100</div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label">For Someone Special</p>
+        <h1 class="font-serif" style="font-size:clamp(32px,4vw,52px);font-weight:300;margin-bottom:16px">
+          Gift <em style="color:var(--gold)">Cards</em>
+        </h1>
+        <p style="font-size:14px;color:var(--light-gray);line-height:1.7;margin-bottom:36px">
+          Give them the freedom to choose. Our gift cards never expire and can be used across the full collection.
+        </p>
+
+        <label class="variant-label">Select Amount</label>
+        <div class="gift-card-amounts">
+          {% for variant in product.variants %}
+            <button class="gift-card-amount-btn {% if forloop.first %}is-active{% endif %}"
+              data-amount="{{ variant.price | money }}"
+              data-variant-id="{{ variant.id }}"
+              type="button">
+              {{ variant.price | money }}
+            </button>
+          {% endfor %}
+        </div>
+
+        {% form 'product', product %}
+          <input type="hidden" name="id" id="GCVariantInput" value="{{ product.variants.first.id }}">
+          <div style="margin-bottom:28px">
+            <label class="variant-label">Recipient Email</label>
+            <input type="email" name="properties[Recipient Email]" placeholder="recipient@email.com" required
+              style="width:100%;background:var(--charcoal);border:1px solid var(--border);padding:13px 16px;color:var(--warm-white);font-family:var(--font-sans);font-size:13px;outline:none;margin-bottom:12px">
+            <label class="variant-label">Personal Message (optional)</label>
+            <textarea name="properties[Message]" placeholder="Write a personal note..." rows="3"
+              style="width:100%;background:var(--charcoal);border:1px solid var(--border);padding:13px 16px;color:var(--warm-white);font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-full" style="font-size:13px">Add to Cart</button>
+        {% endform %}
+
+        <p style="font-size:12px;color:var(--mid-gray);margin-top:16px;line-height:1.6">
+          Delivered digitally via email. Gift cards never expire. Cannot be combined with discount codes.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.gift-card-amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gift-card-amount-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('GCAmountPreview').textContent = btn.dataset.amount;
+      document.getElementById('GCVariantInput').value = btn.dataset.variantId;
+    });
+  });
+</script>
+
+<style>@media(max-width:768px){.gc-grid{grid-template-columns:1fr!important}}</style>

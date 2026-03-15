@@ -1,0 +1,62 @@
+<section class="section collections">
+  <div class="container">
+    <div class="grid-header">
+      <div>
+        <p class="section-label">{{ section.settings.label }}</p>
+        <h2 class="heading">{{ section.settings.title }}</h2>
+      </div>
+      <a href="{{ section.settings.view_all_url }}" class="btn btn-outline">View All</a>
+    </div>
+    <div class="collections__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="collection-tile" {{ block.shopify_attributes }}>
+          <img class="collection-tile__img"
+            src="{{ block.settings.image | image_url: width: 800 }}"
+            alt="{{ block.settings.label }}" loading="lazy">
+          <div class="collection-tile__overlay">
+            <div class="collection-tile__label">{{ block.settings.label }}</div>
+            <div class="collection-tile__count">{{ block.settings.count }} Products</div>
+            <span class="collection-tile__cta">Explore →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "label", "label": "Section Label", "default": "Explore"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Shop by Collection"},
+    {"type": "url", "id": "view_all_url", "label": "View All URL", "default": "/collections/all"}
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Tile",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Image"},
+        {"type": "text", "id": "label", "label": "Label", "default": "Gift Sets"},
+        {"type": "text", "id": "count", "label": "Product Count", "default": "24"},
+        {"type": "url", "id": "url", "label": "URL"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collections",
+      "blocks": [
+        {"type": "collection", "settings": {"label": "Gift Sets", "count": "24"}},
+        {"type": "collection", "settings": {"label": "Accessories", "count": "38"}},
+        {"type": "collection", "settings": {"label": "Apparel", "count": "52"}},
+        {"type": "collection", "settings": {"label": "Signature Pieces", "count": "16"}},
+        {"type": "collection", "settings": {"label": "Travel Essentials", "count": "19"}},
+        {"type": "collection", "settings": {"label": "Limited Edition", "count": "8"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

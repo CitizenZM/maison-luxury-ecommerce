@@ -1,0 +1,45 @@
+<div style="background:var(--black);padding-top:106px;min-height:100vh">
+  <div class="container" style="padding-top:64px;padding-bottom:80px">
+    <div style="display:grid;grid-template-columns:240px 1fr;gap:48px" class="account-grid">
+      <div>
+        <div style="font-family:var(--font-serif);font-size:22px;margin-bottom:24px">{{ customer.first_name }}</div>
+        <nav style="display:flex;flex-direction:column;gap:0">
+          <a href="/account" style="font-size:13px;color:var(--gold);padding:12px 0;border-bottom:1px solid var(--border)">My Orders</a>
+          <a href="/account/addresses" style="font-size:13px;color:var(--light-gray);padding:12px 0;border-bottom:1px solid var(--border)">Addresses</a>
+          <a href="/account/logout" style="font-size:13px;color:var(--mid-gray);padding:12px 0">Sign Out</a>
+        </nav>
+      </div>
+      <div>
+        <h1 class="font-serif" style="font-size:32px;font-weight:300;margin-bottom:40px">My Orders</h1>
+        {% if customer.orders.size == 0 %}
+          <div style="text-align:center;padding:60px 0;color:var(--mid-gray)">
+            <p style="font-family:var(--font-serif);font-size:20px;margin-bottom:20px">No orders yet.</p>
+            <a href="/collections/all" class="btn btn-gold"><span>Start Shopping</span></a>
+          </div>
+        {% else %}
+          <table style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border)">
+                <th style="text-align:left;padding:0 0 12px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-gray);font-weight:400">Order</th>
+                <th style="text-align:left;padding:0 0 12px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-gray);font-weight:400">Date</th>
+                <th style="text-align:left;padding:0 0 12px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-gray);font-weight:400">Status</th>
+                <th style="text-align:right;padding:0 0 12px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid-gray);font-weight:400">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in customer.orders %}
+                <tr style="border-bottom:1px solid var(--border)">
+                  <td style="padding:16px 0"><a href="{{ order.customer_url }}" style="color:var(--gold)">{{ order.name }}</a></td>
+                  <td style="padding:16px 0;color:var(--light-gray);font-size:13px">{{ order.created_at | date: '%b %d, %Y' }}</td>
+                  <td style="padding:16px 0;font-size:13px;color:var(--light-gray)">{{ order.fulfillment_status | capitalize }}</td>
+                  <td style="padding:16px 0;text-align:right;color:var(--warm-white)">{{ order.total_price | money }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<style>@media(max-width:768px){.account-grid{grid-template-columns:1fr!important}}</style>

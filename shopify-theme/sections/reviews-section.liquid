@@ -1,0 +1,68 @@
+<section class="section reviews">
+  <div class="container">
+    <div class="reviews__header fade-up">
+      <p class="section-label section-label--center">{{ section.settings.label }}</p>
+      <h2 class="heading">{{ section.settings.title }}</h2>
+      <p style="font-size:15px;color:var(--mid-gray);margin-top:12px">{{ section.settings.sub }}</p>
+      <div class="reviews__aggregate">
+        <span class="reviews__score">{{ section.settings.score }}</span>
+        <div>
+          <div style="display:flex;gap:3px;margin-bottom:4px">★★★★★</div>
+          <div style="font-size:12px;color:var(--mid-gray)">{{ section.settings.review_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews__grid">
+      {% for block in section.blocks %}
+        <div class="review-card fade-up" {{ block.shopify_attributes }}>
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text">{{ block.settings.text }}</p>
+          <div class="review-card__reviewer">
+            <div class="reviewer-avatar">{{ block.settings.name | slice: 0 }}</div>
+            <div>
+              <div class="reviewer-name">{{ block.settings.name }}</div>
+              <div class="reviewer-date">Verified Buyer · {{ block.settings.date }}</div>
+            </div>
+          </div>
+          <div class="review-card__product">📦 {{ block.settings.product }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "label", "label": "Section Label", "default": "Social Proof"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Loved by Our Customers"},
+    {"type": "text", "id": "sub", "label": "Subtitle", "default": "Real feedback from customers who value quality, detail, and design."},
+    {"type": "text", "id": "score", "label": "Aggregate Score", "default": "4.9"},
+    {"type": "text", "id": "review_count", "label": "Review Count Text", "default": "Based on 1,847 verified reviews"}
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {"type": "textarea", "id": "text", "label": "Review Text"},
+        {"type": "text", "id": "name", "label": "Reviewer Name", "default": "Sophia M."},
+        {"type": "text", "id": "date", "label": "Date", "default": "3 weeks ago"},
+        {"type": "text", "id": "product", "label": "Product Name", "default": "The Classic Tote"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        {"type": "review", "settings": {"name": "Sophia M.", "date": "3 weeks ago", "product": "The Classic Tote", "text": "The quality of the materials is unlike anything I've owned at this price point. Every detail is considered — the packaging alone makes it feel like a genuine luxury experience."}},
+        {"type": "review", "settings": {"name": "James T.", "date": "1 month ago", "product": "Gift Box — Ritual Set", "text": "I bought the Ritual Gift Set for my partner and we were both completely impressed. It arrived beautifully packaged — it's become my go-to for meaningful gifts."}},
+        {"type": "review", "settings": {"name": "Aurelie D.", "date": "2 weeks ago", "product": "Signature Candle Set", "text": "I visited the Paris showroom before buying online — that experience sealed it. The in-person quality matches the photography, which is rare. Already on my third order."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

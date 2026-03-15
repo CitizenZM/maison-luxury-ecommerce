@@ -1,0 +1,92 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Maison",
+    "theme_version": "1.0.0",
+    "theme_author": "Maison Studio",
+    "theme_documentation_url": "https://github.com/CitizenZM/maison-luxury-ecommerce",
+    "theme_support_url": "https://github.com/CitizenZM/maison-luxury-ecommerce"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "logo_text", "label": "Logo Text (use | to split gold portion)", "default": "MAIS|ON" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_black", "label": "Background Black", "default": "#0A0A0A" },
+      { "type": "color", "id": "color_charcoal", "label": "Charcoal", "default": "#171717" },
+      { "type": "color", "id": "color_gold", "label": "Gold Accent", "default": "#C8A26A" },
+      { "type": "color", "id": "color_warm_white", "label": "Warm White", "default": "#F8F6F2" },
+      { "type": "color", "id": "color_mid_gray", "label": "Mid Gray", "default": "#888580" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "select", "id": "heading_font", "label": "Heading Font", "options": [
+          { "value": "cormorant_garamond", "label": "Cormorant Garamond (default)" },
+          { "value": "playfair_display", "label": "Playfair Display" },
+          { "value": "libre_baskerville", "label": "Libre Baskerville" }
+        ], "default": "cormorant_garamond"
+      },
+      { "type": "select", "id": "body_font", "label": "Body Font", "options": [
+          { "value": "dm_sans", "label": "DM Sans (default)" },
+          { "value": "inter", "label": "Inter" },
+          { "value": "poppins", "label": "Poppins" }
+        ], "default": "dm_sans"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "select", "id": "cart_type", "label": "Cart Type", "options": [
+          { "value": "drawer", "label": "Drawer (recommended)" },
+          { "value": "page", "label": "Page" }
+        ], "default": "drawer"
+      },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free Shipping Threshold ($)", "default": 99 },
+      { "type": "number", "id": "free_gift_threshold", "label": "Free Gift Threshold ($)", "default": 199 },
+      { "type": "number", "id": "bundle_discount_qty", "label": "Bundle Discount Min Qty", "default": 2 },
+      { "type": "number", "id": "bundle_discount_pct", "label": "Bundle Discount %", "default": 15 }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "url", "id": "social_twitter", "label": "Twitter / X URL" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "url", "id": "social_pinterest", "label": "Pinterest URL" }
+    ]
+  },
+  {
+    "name": "Product Page",
+    "settings": [
+      { "type": "checkbox", "id": "show_vendor", "label": "Show product vendor", "default": true },
+      { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+      { "type": "checkbox", "id": "show_recommendations", "label": "Show related products", "default": true },
+      { "type": "range", "id": "recommendations_count", "min": 2, "max": 8, "step": 1, "label": "Number of related products", "default": 4 }
+    ]
+  },
+  {
+    "name": "Collection Page",
+    "settings": [
+      { "type": "range", "id": "products_per_page", "min": 8, "max": 24, "step": 4, "label": "Products per page", "default": 12 },
+      { "type": "checkbox", "id": "show_vendor_filter", "label": "Show vendor filter", "default": false },
+      { "type": "checkbox", "id": "show_price_filter", "label": "Show price filter", "default": true }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      { "type": "checkbox", "id": "enable_animations", "label": "Enable scroll animations", "default": true },
+      { "type": "checkbox", "id": "enable_image_zoom", "label": "Enable image zoom on hover", "default": true }
+    ]
+  }
+]

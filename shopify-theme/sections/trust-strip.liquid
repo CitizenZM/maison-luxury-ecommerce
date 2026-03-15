@@ -1,0 +1,37 @@
+<div class="trust-strip">
+  <div class="trust-strip__inner">
+    {% for i in (1..4) %}
+      {% assign icon_key = 'icon_' | append: i %}
+      {% assign title_key = 'title_' | append: i %}
+      {% assign sub_key = 'sub_' | append: i %}
+      <div class="trust-item">
+        <span class="trust-item__icon">{{ section.settings[icon_key] }}</span>
+        <div>
+          <div class="trust-item__title">{{ section.settings[title_key] }}</div>
+          <div class="trust-item__sub">{{ section.settings[sub_key] }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Strip",
+  "settings": [
+    {"type": "text", "id": "icon_1", "label": "Icon 1 (emoji)", "default": "🛡"},
+    {"type": "text", "id": "title_1", "label": "Title 1", "default": "Free Gift"},
+    {"type": "text", "id": "sub_1", "label": "Sub 1", "default": "On qualifying orders over $199"},
+    {"type": "text", "id": "icon_2", "label": "Icon 2 (emoji)", "default": "🚚"},
+    {"type": "text", "id": "title_2", "label": "Title 2", "default": "Free Shipping"},
+    {"type": "text", "id": "sub_2", "label": "Sub 2", "default": "On orders over $99"},
+    {"type": "text", "id": "icon_3", "label": "Icon 3 (emoji)", "default": "🔒"},
+    {"type": "text", "id": "title_3", "label": "Title 3", "default": "Secure Checkout"},
+    {"type": "text", "id": "sub_3", "label": "Sub 3", "default": "Protected payment guaranteed"},
+    {"type": "text", "id": "icon_4", "label": "Icon 4 (emoji)", "default": "✦"},
+    {"type": "text", "id": "title_4", "label": "Title 4", "default": "Premium Materials"},
+    {"type": "text", "id": "sub_4", "label": "Sub 4", "default": "Thoughtfully made to last"}
+  ],
+  "presets": [{"name": "Trust Strip"}]
+}
+{% endschema %}

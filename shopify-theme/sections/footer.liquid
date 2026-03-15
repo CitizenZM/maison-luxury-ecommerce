@@ -1,0 +1,69 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="/" class="footer__logo">MAIS<span>ON</span></a>
+        <p class="footer__about">{{ section.settings.about }}</p>
+        <div class="footer__socials">
+          {% if section.settings.instagram != blank %}<a href="{{ section.settings.instagram }}" class="social-link" aria-label="Instagram">ig</a>{% endif %}
+          {% if section.settings.tiktok != blank %}<a href="{{ section.settings.tiktok }}" class="social-link" aria-label="TikTok">tt</a>{% endif %}
+          {% if section.settings.twitter != blank %}<a href="{{ section.settings.twitter }}" class="social-link" aria-label="Twitter">𝕏</a>{% endif %}
+          {% if section.settings.youtube != blank %}<a href="{{ section.settings.youtube }}" class="social-link" aria-label="YouTube">yt</a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Shop</div>
+        <a href="/collections/best-sellers" class="footer__link">Best Sellers</a>
+        <a href="/collections/new-arrivals" class="footer__link">New Arrivals</a>
+        <a href="/collections/gift-sets" class="footer__link">Gift Sets</a>
+        <a href="/collections/signature-collection" class="footer__link">Signature Collection</a>
+        <a href="/collections/limited-edition" class="footer__link">Limited Edition</a>
+        <a href="/collections/sale" class="footer__link">Sale</a>
+        <a href="/products/gift-card" class="footer__link">Gift Cards</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <a href="/pages/about" class="footer__link">About Us</a>
+        <a href="/pages/about#philosophy" class="footer__link">Our Philosophy</a>
+        <a href="/pages/about#craft" class="footer__link">Craftsmanship</a>
+        <a href="/pages/showrooms" class="footer__link">Showrooms</a>
+        <a href="/blogs/journal" class="footer__link">Blog</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <a href="/pages/faq" class="footer__link">FAQ</a>
+        <a href="/pages/shipping" class="footer__link">Shipping Info</a>
+        <a href="/pages/returns" class="footer__link">Returns</a>
+        <a href="/pages/product-care" class="footer__link">Product Care</a>
+        <a href="/pages/contact" class="footer__link">Contact Us</a>
+        <a href="/account/orders" class="footer__link">Track My Order</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <div class="footer__legal">
+        <a href="/policies/privacy-policy">Privacy Policy</a>
+        <a href="/policies/terms-of-service">Terms of Service</a>
+        <a href="/policies/refund-policy">Refund Policy</a>
+      </div>
+      <div class="footer__payments">
+        {% for type in shop.enabled_payment_types %}
+          <span class="payment-icon">{{ type | replace: '_', ' ' | capitalize }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {"type": "textarea", "id": "about", "label": "About Text", "default": "Premium lifestyle essentials designed with craftsmanship, refined materials, and a considered point of view."},
+    {"type": "url", "id": "instagram", "label": "Instagram URL"},
+    {"type": "url", "id": "tiktok", "label": "TikTok URL"},
+    {"type": "url", "id": "twitter", "label": "Twitter/X URL"},
+    {"type": "url", "id": "youtube", "label": "YouTube URL"}
+  ]
+}
+{% endschema %}

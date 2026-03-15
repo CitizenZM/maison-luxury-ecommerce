@@ -1,0 +1,47 @@
+<div style="padding-top:106px;background:var(--black);min-height:100vh">
+  <div class="page-hero">
+    <div class="page-hero__watermark" aria-hidden="true">{{ collection.title | upcase }}</div>
+    <div class="container" style="position:relative;z-index:1">
+      <p class="section-label page-hero__label">The Collection</p>
+      <h1 class="page-hero__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <p class="page-hero__sub">{{ collection.description }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="shop-filters">
+    <div class="shop-filters__inner">
+      <div class="filter-tabs">
+        <button class="filter-tab is-active" data-filter="all">All</button>
+        {% assign types = collection.products | map: 'type' | uniq %}
+        {% for type in types %}
+          {% if type != blank %}
+            <button class="filter-tab" data-filter="{{ type | handle }}">{{ type }}</button>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <select class="sort-select" onchange="window.location.href='?sort_by='+this.value">
+        <option value="manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Featured</option>
+        <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+        <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+        <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:64px;padding-bottom:80px">
+    <p style="font-size:12px;color:var(--mid-gray);margin-bottom:32px;letter-spacing:0.05em">{{ collection.products_count }} Products</p>
+    <div class="product-grid">
+      {% paginate collection.products by 12 %}
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+        {% if paginate.pages > 1 %}
+          <div style="grid-column:1/-1;text-align:center;padding-top:48px">{{ paginate | default_pagination }}</div>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<section class="section newsletter">
+  <div class="container">
+    <div class="newsletter__inner">
+      <p class="section-label section-label--center">{{ section.settings.label }}</p>
+      <h2 class="heading">{{ section.settings.title }}</h2>
+      <p>{{ section.settings.body }}</p>
+      {% form 'customer', id: 'newsletter-form' %}
+        <div class="newsletter__form">
+          <input class="newsletter__input" type="email" name="contact[email]" placeholder="{{ section.settings.placeholder }}" required>
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <button type="submit" class="newsletter__btn">{{ section.settings.btn_text }}</button>
+        </div>
+      {% endform %}
+      <p class="newsletter__note">{{ section.settings.note }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Label", "default": "Exclusive Access"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Join the Inner Circle"},
+    {"type": "textarea", "id": "body", "label": "Body", "default": "Be first to access launches, exclusive offers, and editorial stories curated for those who appreciate design."},
+    {"type": "text", "id": "placeholder", "label": "Input Placeholder", "default": "Your email address"},
+    {"type": "text", "id": "btn_text", "label": "Button Text", "default": "Subscribe"},
+    {"type": "text", "id": "note", "label": "Note", "default": "By subscribing you agree to our Privacy Policy. Unsubscribe anytime."}
+  ],
+  "presets": [{"name": "Newsletter"}]
+}
+{% endschema %}

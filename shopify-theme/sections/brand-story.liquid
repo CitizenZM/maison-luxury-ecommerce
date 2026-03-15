@@ -1,0 +1,56 @@
+<section class="section brand-story">
+  <div class="brand-story__watermark" aria-hidden="true">{{ section.settings.watermark }}</div>
+  <div class="container">
+    <div class="brand-story__inner">
+      <div class="brand-story__text fade-up">
+        <p class="section-label">{{ section.settings.label }}</p>
+        <h2 class="heading">{{ section.settings.title }}</h2>
+        <div class="divider"></div>
+        <p>{{ section.settings.body_1 }}</p>
+        <p>{{ section.settings.body_2 }}</p>
+        <a href="{{ section.settings.cta_url }}" class="btn btn-gold"><span>{{ section.settings.cta_text }}</span></a>
+        <div class="brand-story__pillars">
+          <div class="pillar">
+            <div class="pillar__num">01</div>
+            <div class="pillar__title">Design</div>
+            <div class="pillar__desc">Form follows intention. Every detail considered.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">02</div>
+            <div class="pillar__title">Craft</div>
+            <div class="pillar__desc">Built with precision. Made to endure.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">03</div>
+            <div class="pillar__title">Material</div>
+            <div class="pillar__desc">Premium sourcing. Responsible choices.</div>
+          </div>
+        </div>
+      </div>
+      <div class="brand-story__image fade-up" style="transition-delay:0.2s">
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image_quote }}" loading="lazy">
+        <div class="brand-story__image-overlay">
+          <p>&ldquo;{{ section.settings.image_quote }}&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Story",
+  "settings": [
+    {"type": "text", "id": "label", "label": "Section Label", "default": "Our Philosophy"},
+    {"type": "text", "id": "title", "label": "Title", "default": "A New Standard of Craftsmanship"},
+    {"type": "textarea", "id": "body_1", "label": "Body 1", "default": "Our collections are shaped by premium materials, careful construction, and a refined point of view."},
+    {"type": "textarea", "id": "body_2", "label": "Body 2", "default": "Every piece is designed to feel elevated, intentional, and enduring."},
+    {"type": "text", "id": "cta_text", "label": "CTA Text", "default": "Discover Our Story"},
+    {"type": "url", "id": "cta_url", "label": "CTA URL", "default": "/pages/about"},
+    {"type": "image_picker", "id": "image", "label": "Story Image"},
+    {"type": "text", "id": "image_quote", "label": "Image Quote", "default": "Every collection is an exercise in restraint and intention."},
+    {"type": "text", "id": "watermark", "label": "Watermark Text", "default": "MAISON"}
+  ],
+  "presets": [{"name": "Brand Story"}]
+}
+{% endschema %}

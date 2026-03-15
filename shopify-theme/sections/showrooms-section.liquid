@@ -1,0 +1,76 @@
+<section class="section showrooms">
+  <div class="container">
+    <div class="showrooms__inner">
+      <div class="fade-up">
+        <p class="section-label">{{ section.settings.label }}</p>
+        <h2 class="heading">{{ section.settings.title }}</h2>
+        <div class="divider"></div>
+        <p style="font-size:15px;line-height:1.8;color:var(--light-gray);margin-bottom:40px">{{ section.settings.body }}</p>
+        <div>
+          {% for block in section.blocks %}
+            <div class="showroom-row" {{ block.shopify_attributes }}>
+              <div>
+                <div class="showroom-row__city">{{ block.settings.city }}</div>
+                <div class="showroom-row__partner">{{ block.settings.partner }}</div>
+                <div class="showroom-row__desc">{{ block.settings.desc }}</div>
+              </div>
+              <span class="showroom-row__arrow">→</span>
+            </div>
+          {% endfor %}
+        </div>
+        <div style="margin-top:40px">
+          <a href="{{ section.settings.cta_url }}" class="btn btn-gold"><span>{{ section.settings.cta_text }}</span></a>
+        </div>
+      </div>
+      <div class="showrooms__image fade-up" style="transition-delay:0.2s">
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="Showroom" loading="lazy">
+        <div class="showrooms__image-overlay">
+          <div class="showrooms__count">
+            <strong>{{ section.settings.count_num }}</strong>
+            <span>{{ section.settings.count_label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Showrooms",
+  "max_blocks": 8,
+  "settings": [
+    {"type": "text", "id": "label", "label": "Section Label", "default": "In Person"},
+    {"type": "text", "id": "title", "label": "Title", "default": "Global Showrooms"},
+    {"type": "textarea", "id": "body", "label": "Body", "default": "Discover our collections through selected boutiques and retail partners worldwide."},
+    {"type": "text", "id": "cta_text", "label": "CTA Text", "default": "Find All Locations"},
+    {"type": "url", "id": "cta_url", "label": "CTA URL", "default": "/pages/showrooms"},
+    {"type": "image_picker", "id": "image", "label": "Showroom Image"},
+    {"type": "text", "id": "count_num", "label": "Count Number", "default": "24+"},
+    {"type": "text", "id": "count_label", "label": "Count Label", "default": "Global Showroom Partners"}
+  ],
+  "blocks": [
+    {
+      "type": "showroom",
+      "name": "Showroom",
+      "settings": [
+        {"type": "text", "id": "city", "label": "City, Country", "default": "Paris, France"},
+        {"type": "text", "id": "partner", "label": "Partner Name", "default": "Maison Blanc Boutique"},
+        {"type": "text", "id": "desc", "label": "Description", "default": "Flagship partner on Rue du Faubourg Saint-Honoré"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Showrooms",
+      "blocks": [
+        {"type": "showroom", "settings": {"city": "Paris, France", "partner": "Maison Blanc Boutique", "desc": "Flagship partner on Rue du Faubourg Saint-Honoré"}},
+        {"type": "showroom", "settings": {"city": "Tokyo, Japan", "partner": "Shinjuku Design Studio", "desc": "Curated lifestyle showroom in Shinjuku district"}},
+        {"type": "showroom", "settings": {"city": "New York, USA", "partner": "The Collective NYC", "desc": "Multi-brand premium retail, SoHo"}},
+        {"type": "showroom", "settings": {"city": "London, UK", "partner": "Kensington Concept Store", "desc": "Lifestyle-led boutique, Notting Hill"}},
+        {"type": "showroom", "settings": {"city": "Milan, Italy", "partner": "Studio Forma", "desc": "Design-forward showroom, Brera district"}}
+      ]
+    }
+  ]
+}
+{% endschema %}
